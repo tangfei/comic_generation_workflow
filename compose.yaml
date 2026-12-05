@@ -1,0 +1,49 @@
+name: comic-generation-workflow
+services:
+  database:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: comic
+      POSTGRES_USER: comic
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a strong POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-55432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U comic -d comic"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  studio:
+    build: .
+    image: comic-generation-workflow:local
+    container_name: comic-generation-workflow
+    network_mode: host
+    restart: unless-stopped
+    init: true
+    depends_on:
+      database:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://comic:${POSTGRES_PASSWORD}@127.0.0.1:${POSTGRES_PORT:-55432}/comic
+      COMIC_TEXT_CONCURRENCY: ${COMIC_TEXT_CONCURRENCY:-1}
+      COMIC_IMAGE_CONCURRENCY: ${COMIC_IMAGE_CONCURRENCY:-1}
+      COMIC_IO_CONCURRENCY: ${COMIC_IO_CONCURRENCY:-2}
+      COMIC_ADMIN_USER: ${COMIC_ADMIN_USER:-admin}
+      COMIC_ADMIN_PASSWORD: ${COMIC_ADMIN_PASSWORD:-}
+      COMIC_LORA_DIR: /opt/comic-loras
+      COMIC_WEB_HOST: 127.0.0.1
+      COMIC_WEB_PORT: 7870
+      COMIC_WEB_OPEN_BROWSER: "false"
+    volumes:
+      - ./.env:/app/.env:ro
+      - ${COMFY_LORA_DIR:-/home/admin/comfyui_models/loras}:/opt/comic-loras:ro
+      - ${COMIC_RUNTIME:-/home/admin/projects/manhua-comic-studio}/data:/app/data
+      - ${COMIC_RUNTIME:-/home/admin/projects/manhua-comic-studio}/outputs:/app/outputs
+      - ${COMIC_RUNTIME:-/home/admin/projects/manhua-comic-studio}/data:/home/admin/projects/manhua-comic-studio/data
+      - ${COMIC_RUNTIME:-/home/admin/projects/manhua-comic-studio}/outputs:/home/admin/projects/manhua-comic-studio/outputs
+      - /home/admin/.config/qwen38/api-key:/home/admin/.config/qwen38/api-key:ro
+volumes:
+  postgres-data:

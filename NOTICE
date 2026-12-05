@@ -1,0 +1,37 @@
+Comic Generation Workflow
+
+This project includes and modifies software from Manhua Comic Studio.
+Manhua Comic Studio（漫画生成器）
+Copyright 2026 Manhua Comic Studio contributors
+
+The core project is licensed under the Apache License, Version 2.0.
+See LICENSE. Separately distributed or vendored components retain their
+own copyright notices and license terms.
+
+- handraw-style, Copyright (c) 2026 yang0
+  https://github.com/yang0/handraw-style
+  The bundled catalog and examples retain the upstream MIT License with
+  Attribution Requirement. See assets/style-library/LICENSE and SOURCE.json.
+
+- Qwen Image 2.1 Fun ControlNet Union for ComfyUI (T8), Copyright (c) 2026 T8mars
+  https://github.com/T8mars/Comfyui-Qwen-Image-2.1-Fun-Controlnet-Union-T8
+  The adapter and its bundled ComfyUI compatibility code retain separate
+  MIT and GPL-3.0 notices. See integrations/qwen21-controlnet-t8/.
+
+- ComfyUI, Comfy Org and contributors
+  https://github.com/Comfy-Org/ComfyUI
+  External service. Compatibility code derived from ComfyUI is credited in
+  the integration directory.
+
+- anhao / ai-pose-gallery-zh
+  https://github.com/anhao/ai-pose-gallery-zh
+  Optional importer source. Gallery data and original images are fetched
+  separately and have their own terms.
+
+- Z-Image / Z-Image-Turbo, Alibaba Tongyi Lab (Tongyi-MAI)
+  https://github.com/Tongyi-MAI/Z-Image
+- Qwen-Image, Alibaba Qwen Team
+  https://github.com/QwenLM/Qwen-Image
+
+Model weights are obtained separately. Check the exact checkpoint's upstream
+license. See docs/dependencies.md and model_catalog/manifest.json.

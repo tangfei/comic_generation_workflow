@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "project": "manhua-comic-studio",
+  "generated_from": "本地 ComfyUI 安装目录（硬链接到 models/weights/）",
+  "total_bytes": 32653102644,
+  "total_human": "30.41 GB",
+  "comfy_models_root_example": "E:/Comfy-Desktop/ComfyUI-Shared/models",
+  "models": [
+    {
+      "id": "z-image-turbo",
+      "file": "diffusion_models/z_image_turbo_int8_convrot.safetensors",
+      "comfy_dir": "diffusion_models",
+      "role": "Z-Image-Turbo 主模型（6B，int8 量化，8 步）",
+      "bytes": 6201001296,
+      "size_human": "5.78 GB",
+      "sha256": "be517ebd47c912a5626a588e1aeea43e6be4a43c0cdcd2b48a2a780d9f358635",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
+      "required": true,
+      "notes": "默认工作流 image_z_image_turbo_int8 使用；社区 int8 量化包，许可以原模型为准。",
+      "download": {
+        "mirror": "modelscope",
+        "url": "https://modelscope.cn/models/Comfy-Org/z_image_turbo/resolve/master/split_files/diffusion_models/z_image_turbo_int8_convrot.safetensors"
+      }
+    },
+    {
+      "id": "qwen3-4b-encoder",
+      "file": "text_encoders/qwen_3_4b_fp8_mixed.safetensors",
+      "comfy_dir": "text_encoders",
+      "role": "Z-Image 的文本编码器（Qwen3-4B，fp8）",
+      "bytes": 5631994051,
+      "size_human": "5.25 GB",
+      "sha256": "72450b19758172c5a7273cf7de729d1c17e7f434a104a00167624cba94f68f15",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/Qwen/Qwen3-4B",
+      "required": true,
+      "notes": "Z-Image 工作流的 CLIPLoader 需要。",
+      "download": {
+        "mirror": "modelscope",
+        "url": "https://modelscope.cn/models/Comfy-Org/z_image_turbo/resolve/master/split_files/text_encoders/qwen_3_4b_fp8_mixed.safetensors"
+      }
+    },
+    {
+      "id": "z-image-vae",
+      "file": "vae/ae.safetensors",
+      "comfy_dir": "vae",
+      "role": "Z-Image 的 VAE",
+      "bytes": 335304388,
+      "size_human": "0.31 GB",
+      "sha256": "afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
+      "required": true,
+      "notes": "",
+      "download": {
+        "mirror": "modelscope",
+        "url": "https://modelscope.cn/models/Comfy-Org/z_image_turbo/resolve/master/split_files/vae/ae.safetensors"
+      }
+    },
+    {
+      "id": "birefnet",
+      "file": "background_removal/birefnet.safetensors",
+      "comfy_dir": "background_removal",
+      "role": "BiRefNet 背景去除（创作工坊参考图）",
+      "bytes": 444473596,
+      "size_human": "0.41 GB",
+      "sha256": "9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154",
+      "license": "MIT",
+      "source": "https://github.com/ZhengPeng7/BiRefNet",
+      "required": false,
+      "notes": "上传角色/产品图做表情包、海报时用。 国内镜像暂缺，可走 hf-mirror.com 或代理从 HF 下载。 走 hf-mirror.com（国内可直连）。",
+      "download": {
+        "mirror": "hf_mirror",
+        "url": "https://hf-mirror.com/Comfy-Org/BiRefNet/resolve/main/background_removal/birefnet.safetensors"
+      }
+    },
+    {
+      "id": "qwen-image-2.1",
+      "file": "diffusion_models/qwen_image_2.1_turbo_int8_convrot.safetensors",
+      "comfy_dir": "diffusion_models",
+      "role": "Qwen-Image-2.1 主模型（turbo，int8 量化）",
+      "bytes": 7256787829,
+      "size_human": "6.76 GB",
+      "sha256": "8144a0182964aa8403ad6dbc011db837304167d235161b9aabaa8532e967314c",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/Qwen/Qwen-Image",
+      "required": false,
+      "notes": "25 格 / 参考图分镜走 Qwen 时使用；与 Z-Image 二选一即可。",
+      "download": {
+        "mirror": "modelscope",
+        "url": "https://modelscope.cn/models/Comfy-Org/Qwen-Image-2.1/resolve/master/diffusion_models/qwen_image_2.1_turbo_int8_convrot.safetensors"
+      }
+    },
+    {
+      "id": "z-image-controlnet-union",
+      "file": "model_patches/Z-Image-Turbo-Fun-Controlnet-Union-2.1-lite-2601-8steps.safetensors",
+      "comfy_dir": "model_patches",
+      "role": "Z-Image ControlNet Union（lite，8 步）",
+      "bytes": 2016627488,
+      "size_human": "1.88 GB",
+      "sha256": "aa428bc857b0095cddb52cd1acd7c0c6ada4c57658ec0ed39cd64280355b39cf",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/models?search=Z-Image-Turbo-Fun-Controlnet",
+      "required": false,
+      "notes": "姿态图工作流使用；不装则姿态相关功能不可用。 国内镜像暂缺，可走 hf-mirror.com 或代理从 HF 下载。 走 hf-mirror.com（国内可直连）。",
+      "download": {
+        "mirror": "hf_mirror",
+        "url": "https://hf-mirror.com/alibaba-pai/Z-Image-Turbo-Fun-Controlnet-Union-2.1/resolve/main/Z-Image-Turbo-Fun-Controlnet-Union-2.1-lite-2601-8steps.safetensors"
+      }
+    },
+    {
+      "id": "qwen-controlnet-union",
+      "file": "model_patches/qwen_image_2.1_fun_controlnet_union_int8_convrot.safetensors",
+      "comfy_dir": "model_patches",
+      "role": "Qwen-Image ControlNet Union（姿态 / 构图控制）",
+      "bytes": 3779298944,
+      "size_human": "3.52 GB",
+      "sha256": "07aa961570ac0e03d4ca936aecd76854d077a33cde69b5092399afba01b3715d",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/models?search=fun-controlnet",
+      "required": false,
+      "notes": "上传姿态图、锁构图时使用；社区 int8 量化。",
+      "download": {
+        "mirror": "modelscope",
+        "url": "https://modelscope.cn/models/Comfy-Org/Qwen-Image-2.1/resolve/master/model_patches/qwen_image_2.1_fun_controlnet_union_int8_convrot.safetensors"
+      }
+    },
+    {
+      "id": "qwen3vl-8b-encoder",
+      "file": "text_encoders/qwen3vl_8b_w4a8.safetensors",
+      "comfy_dir": "text_encoders",
+      "role": "Qwen-Image 的文本 + 视觉编码器（Qwen3-VL 8B，w4a8）",
+      "bytes": 6312105364,
+      "size_human": "5.88 GB",
+      "sha256": "7754425e55e7bea2bfde4dde59a4cc236cb44e5ee9c215ea66ef8d47012824eb",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct",
+      "required": false,
+      "notes": "只有走 Qwen 工作流时才需要；注意它不是画图模型。",
+      "download": {
+        "mirror": "modelscope",
+        "url": "https://modelscope.cn/models/Comfy-Org/Qwen-Image-2.1/resolve/master/text_encoders/qwen3vl_8b_w4a8.safetensors"
+      }
+    },
+    {
+      "id": "qwen-image-vae",
+      "file": "vae/qwen_image_2.1_vae_bf16.safetensors",
+      "comfy_dir": "vae",
+      "role": "Qwen-Image 的 VAE",
+      "bytes": 675509688,
+      "size_human": "0.63 GB",
+      "sha256": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/Qwen/Qwen-Image",
+      "required": false,
+      "notes": "",
+      "download": {
+        "mirror": "modelscope",
+        "url": "https://modelscope.cn/models/Comfy-Org/Qwen-Image-2.1/resolve/master/vae/qwen_image_2.1_vae_bf16.safetensors"
+      }
+    }
+  ],
+  "mirrors": {
+    "modelscope": "https://modelscope.cn/models（国内直连，无需代理，已验证）",
+    "hf_mirror": "https://hf-mirror.com（Hugging Face 公共镜像，国内实测可直连，约 1.8 MB/s）"
+  }
+}
